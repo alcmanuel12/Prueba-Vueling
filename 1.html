@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Popup Vueling</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+        header {
+            background-color: white;
+            padding: 20px;
+            border-bottom: 4px solid #FFCC00;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #4d4d4d;
+        }
+        .contenido-web {
+            padding: 40px;
+            text-align: center;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+    <header> Vueling.com</header>
+    
+    <div class="contenido-web">
+        <h2>Bienvenido a la página de inicio</h2>
+        <p>Espera <strong>3 segundos</strong> y mira en la esquina inferior derecha...</p>
+    </div>
+
+    <script>
+        let popup = document.createElement("div");
+
+
+        popup.style.position = "fixed";
+        popup.style.bottom = "20px";
+        popup.style.right = "-400px";
+        popup.style.width = "300px";
+        popup.style.backgroundColor = "white";
+        popup.style.padding = "25px";
+        popup.style.boxShadow = "0 4px 15px rgba(0,0,0,0.3)";
+        popup.style.borderRadius = "10px";
+        popup.style.zIndex = "9999";
+        popup.style.fontFamily = "Arial, sans-serif";
+
+        popup.style.transition = "right 0.8s ease";
+
+        popup.innerHTML = `
+            <h3 style="margin-top: 0; color: #4d4d4d;">¡Vuela más barato!</h3>
+            
+            <p style="font-size: 14px; color: #666; line-height: 1.4;">
+                Suscríbete a nuestra newsletter y recibe ofertas exclusivas antes que nadie.
+            </p>
+            
+            <input type="email" placeholder="Introduce tu email"
+                    style="width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box;">
+            
+            <a href="https://www.vueling.com/es/servicios-vueling/mas-servicios-vueling/newsletter-vuela"
+                target="_blank"
+                style="display: block; text-align: center; background-color: #FFCC00; color: black; text-decoration: none; padding: 12px; border-radius: 25px; font-weight: bold;">
+                QUIERO APUNTARME
+            </a>
+        `;
+
+
+        document.body.appendChild(popup);
+
+        setTimeout(function() {
+            popup.style.right = "20px";
+        }, 3000);
+
+    </script>
+</body>
+</html>
